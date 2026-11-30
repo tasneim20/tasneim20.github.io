@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasneem Khlifat | Portfolio</title>
+    <style>
+      :root {
+        --bg: #0c0e12;
+        --panel: #141820;
+        --text: #f4f5f7;
+        --muted: #a9b0bd;
+        --accent: #d9a3b3;
+        --accent2: #f0c4d1;
+        --line: #252b36;
+        --white: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        line-height: 1.65;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1080px, 92%);
+        margin: auto;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(12, 14, 18, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .navinner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: 0.4px;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .navlinks {
+        display: flex;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .navlinks a:hover {
+        color: var(--accent2);
+      }
+      .hero {
+        min-height: 78vh;
+        display: flex;
+        align-items: center;
+        padding: 80px 0 60px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: 1.08;
+        margin: 16px 0 18px;
+        letter-spacing: -2px;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 650px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .btn {
+        border: 1px solid #414956;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #171219;
+        border-color: var(--accent);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        transition: 0.2s;
+      }
+      .herofoot {
+        margin-top: 54px;
+        color: #7f8896;
+        font-size: 13px;
+      }
+      .section {
+        padding: 72px 0;
+        border-top: 1px solid var(--line);
+      }
+      .section h2 {
+        font-size: 30px;
+        margin: 0 0 10px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 30px;
+      }
+      .about {
+        max-width: 780px;
+        color: #c6cbd4;
+        font-size: 17px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+      }
+      .tagrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .tag {
+        font-size: 12px;
+        color: #e6c5d0;
+        background: #2a2028;
+        border: 1px solid #48303c;
+        border-radius: 99px;
+        padding: 5px 10px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .skillcard h3 {
+        color: var(--accent2);
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+      .skilllist {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .skill {
+        background: #202530;
+        border: 1px solid #303846;
+        padding: 7px 11px;
+        border-radius: 8px;
+        color: #d5d9e0;
+        font-size: 13px;
+      }
+      .project {
+        display: flex;
+        flex-direction: column;
+        min-height: 230px;
+      }
+      .project .tags {
+        margin-top: auto;
+        padding-top: 18px;
+      }
+      .project a.more {
+        display: inline-block;
+        color: var(--accent2);
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      .contactbox {
+        background: linear-gradient(135deg, #211b22, #151920);
+        border: 1px solid #47333e;
+        border-radius: 18px;
+        padding: 32px;
+      }
+      .contactbox p {
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .footer {
+        padding: 26px 0;
+        color: #7f8896;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .social {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        color: var(--accent2);
+      }
+      @media (max-width: 760px) {
+        .navlinks {
+          gap: 12px;
+          font-size: 12px;
+        }
+        .hero {
+          min-height: auto;
+          padding: 76px 0;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .skills {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          letter-spacing: -1px;
+        }
+        .section {
+          padding: 54px 0;
+        }
+        .navinner {
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .logo {
+          white-space: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap navinner">
+        <a class="logo" href="#home">Tasneem<span>.</span></a>
+        <nav class="navlinks">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow">Computer Engineer · Software Developer</div>
+          <h1>Hi, I'm <em>Tasneem</em><br />Khlifat.</h1>
+          <p>
+            I build thoughtful digital experiences—combining frontend development, user-centered
+            design, and software quality to turn ideas into useful products.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work ↗</a
+            ><a class="btn" href="mailto:tkhli896@gmail.com">Get in touch</a>
+          </div>
+          <div class="herofoot">Based in Amman, Jordan · Open to opportunities</div>
+        </div>
+      </section>
+      <section class="section" id="about">
+        <div class="eyebrow">A little about me</div>
+        <h2>About Me</h2>
+        <p class="about">
+          I'm a Computer Engineer with hands-on learning and project experience across frontend
+          development, backend fundamentals, UI/UX design, and software testing. I enjoy creating
+          clear, responsive interfaces, building applications with reusable components, and
+          continuously learning tools that help me deliver better software.
+        </p>
+      </section>
+      <section class="section" id="skills">
+        <div class="eyebrow">What I work with</div>
+        <h2>Skills & Technologies</h2>
+        <p class="sub">Tools and technologies I've practiced through learning and projects.</p>
+        <div class="skills">
+          <div class="card skillcard">
+            <h3>Frontend</h3>
+            <div class="skilllist">
+              <span class="skill">React</span><span class="skill">Angular</span
+              ><span class="skill">Next.js</span><span class="skill">JavaScript</span
+              ><span class="skill">TypeScript</span><span class="skill">HTML</span
+              ><span class="skill">CSS</span>
+            </div>
+          </div>
+          <div class="card skillcard">
+            <h3>Backend</h3>
+            <div class="skilllist">
+              <span class="skill">Java</span><span class="skill">Spring Boot</span
+              ><span class="skill">Node.js</span><span class="skill">Express</span
+              ><span class="skill">REST APIs</span>
+            </div>
+          </div>
+          <div class="card skillcard">
+            <h3>UI/UX</h3>
+            <div class="skilllist">
+              <span class="skill">Figma</span><span class="skill">Wireframes</span
+              ><span class="skill">Prototyping</span><span class="skill">Responsive Design</span>
+            </div>
+          </div>
+          <div class="card skillcard">
+            <h3>QA & Testing</h3>
+            <div class="skilllist">
+              <span class="skill">Manual Testing</span><span class="skill">Selenium</span
+              ><span class="skill">Appium</span><span class="skill">Postman</span
+              ><span class="skill">Test Cases</span>
+            </div>
+          </div>
+          <div class="card skillcard">
+            <h3>Data & Databases</h3>
+            <div class="skilllist">
+              <span class="skill">Python</span><span class="skill">Pandas</span
+              ><span class="skill">Power BI</span><span class="skill">SQL</span
+              ><span class="skill">MySQL</span>
+            </div>
+          </div>
+          <div class="card skillcard">
+            <h3>Tools</h3>
+            <div class="skilllist">
+              <span class="skill">Git</span><span class="skill">GitHub</span
+              ><span class="skill">VS Code</span><span class="skill">Android Studio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="projects">
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects</h2>
+        <p class="sub">
+          A selection of projects and practical work. Project links can be added as repositories or
+          live demos become available.
+        </p>
+        <div class="grid">
+          <div class="card project">
+            <h3>🏡 Baity — Real Estate Platform</h3>
+            <p>
+              A real-estate web platform for browsing properties, filtering listings, saving
+              favorites, and connecting users with property owners or agents.
+            </p>
+            <div class="tags tagrow">
+              <span class="tag">React</span><span class="tag">UI/UX</span
+              ><span class="tag">Supabase</span>
+            </div>
+            <a
+              class="more"
+              href="https://baity-project-jkrsde0fm-tasneim20s-projects.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              >View Live Project ↗</a
+            >
+          </div>
+          <div class="card project">
+            <h3>🏗️ BuildTrack</h3>
+            <p>
+              A web application project focused on organized frontend structure, reusable UI
+              components, and maintainable implementation. The UI/UX design is currently in
+              progress.
+            </p>
+            <div class="tags tagrow">
+              <span class="tag">Angular</span><span class="tag">TypeScript</span
+              ><span class="tag">UI/UX</span><span class="tag">Design in Progress</span>
+            </div>
+            <a
+              class="more"
+              href="https://github.com/tasneim20/BuildTrakProject"
+              target="_blank"
+              rel="noreferrer"
+              >View repository ↗</a
+            ><a
+              class="more"
+              href="https://www.figma.com/design/Oh7V2t9lpY34H6BDLT0nfA/BuildTrack?node-id=0-1&t=kGCkb5EM2O5mh63R-1"
+              target="_blank"
+              rel="noreferrer"
+              >View Figma Design · In Progress ↗</a
+            >
+          </div>
+          <div class="card project">
+            <h3>🛒 E-commerce Backend</h3>
+            <p>
+              Backend practice implementing customers, products, orders, order items, DTOs, and REST
+              endpoints.
+            </p>
+            <div class="tags tagrow">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span
+              ><span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="card project">
+            <h3>📱 Mobile Testing</h3>
+            <p>
+              Exploring mobile automation workflows, locating UI elements, and running automated
+              test sessions on Android.
+            </p>
+            <div class="tags tagrow">
+              <span class="tag">Appium</span><span class="tag">Java</span
+              ><span class="tag">Android</span>
+            </div>
+          </div>
+          <div class="card project">
+            <h3>🧪 Web Automation</h3>
+            <p>
+              Browser automation and test practice, including element selection, test flows, and
+              troubleshooting.
+            </p>
+            <div class="tags tagrow">
+              <span class="tag">Selenium</span><span class="tag">Java</span
+              ><span class="tag">Maven</span>
+            </div>
+          </div>
+          <div class="card project">
+            <h3>🎨 UI/UX Design Work</h3>
+            <p>
+              Interface design and prototyping focused on clarity, visual consistency, usability,
+              and responsive layouts. BuildTrack's design is currently in progress.
+            </p>
+            <div class="tags tagrow">
+              <span class="tag">Figma</span><span class="tag">UI Design</span
+              ><span class="tag">UX</span>
+            </div>
+            <a
+              class="more"
+              href="https://www.figma.com/design/Oh7V2t9lpY34H6BDLT0nfA/BuildTrack?node-id=0-1&t=kGCkb5EM2O5mh63R-1"
+              target="_blank"
+              rel="noreferrer"
+              >BuildTrack · View Figma Design ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="section" id="contact">
+        <div class="contactbox">
+          <div class="eyebrow">Let's connect</div>
+          <h2>Have an opportunity or project?</h2>
+          <p>
+            I'm open to junior opportunities, internships, and collaborations in software
+            development, frontend engineering, UI/UX, and QA.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:tkhli896@gmail.com">Email me ↗</a
+            ><a
+              class="btn"
+              href="https://www.linkedin.com/in/tasneim-khlifat"
+              target="_blank"
+              rel="noreferrer"
+              >LinkedIn ↗</a
+            ><a class="btn" href="https://github.com/tasneim20" target="_blank" rel="noreferrer"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+        <span>© 2026 Tasneem Khlifat</span><span>Designed & built with care.</span>
+      </footer>
+    </main>
+  </body>
+</html>
