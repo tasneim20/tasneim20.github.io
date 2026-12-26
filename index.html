@@ -262,8 +262,14 @@
         background: var(--accent);
         color: var(--on-accent);
       }
-      /* The switch keeps a light on itself until the visitor uses it,
-         so the three states do not go unnoticed. */
+      /* The switch stays lit for as long as the page is open, so the
+         three states are never missed. The box itself glows: a lit
+         edge, a warm pool of light around it, and a ring breathing
+         out of it. */
+      .switch.calls {
+        border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+        animation: switch-breathe 3000ms var(--ease) infinite;
+      }
       .switch::after {
         content: "";
         position: absolute;
@@ -273,11 +279,8 @@
         opacity: 0;
         pointer-events: none;
       }
-      .switch.calls {
-        animation: switch-breathe 2800ms var(--ease) infinite;
-      }
       .switch.calls::after {
-        animation: switch-ring 2800ms var(--ease) infinite;
+        animation: switch-ring 3000ms var(--ease) infinite;
       }
       .switch.calls:hover,
       .switch.calls:focus-within {
@@ -293,35 +296,45 @@
         100% {
           box-shadow:
             0 10px 30px rgba(0, 0, 0, 0.3),
-            0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent);
+            0 0 16px 1px color-mix(in srgb, var(--accent) 34%, transparent),
+            inset 0 0 14px -4px color-mix(in srgb, var(--accent) 40%, transparent);
         }
         50% {
           box-shadow:
             0 10px 30px rgba(0, 0, 0, 0.3),
-            0 0 26px 5px color-mix(in srgb, var(--accent) 34%, transparent);
+            0 0 42px 10px color-mix(in srgb, var(--accent) 58%, transparent),
+            inset 0 0 18px -2px color-mix(in srgb, var(--accent) 55%, transparent);
         }
       }
       @keyframes switch-ring {
         0% {
-          opacity: 0.55;
+          opacity: 0.7;
           transform: scale(1);
         }
         70%,
         100% {
           opacity: 0;
-          transform: scale(1.17);
+          transform: scale(1.2);
         }
+      }
+      /* On a light panel a pink halo disappears, so lift the edge instead. */
+      :root[data-mode="wireframe"] .switch.calls {
+        box-shadow:
+          0 0 0 1px var(--accent),
+          0 0 18px 2px color-mix(in srgb, var(--accent) 45%, transparent);
+        animation: none;
       }
       @media (prefers-reduced-motion: reduce) {
         .switch.calls {
           animation: none;
           box-shadow:
             0 10px 30px rgba(0, 0, 0, 0.3),
-            0 0 22px 4px color-mix(in srgb, var(--accent) 30%, transparent);
+            0 0 32px 7px color-mix(in srgb, var(--accent) 46%, transparent),
+            inset 0 0 16px -3px color-mix(in srgb, var(--accent) 48%, transparent);
         }
         .switch.calls::after {
           animation: none;
-          opacity: 0.5;
+          opacity: 0.6;
         }
       }
 
@@ -1664,20 +1677,11 @@
           }, 900);
         }
 
-        // ---- the switch asks to be noticed, until it is used ----
+        // ---- the switch stays lit, so the three states keep asking ----
         var sw = document.querySelector(".switch");
-        var used = false;
-        function callOff() {
-          used = true;
-          sw.classList.remove("calls");
-        }
-        buttons.forEach(function (b) {
-          b.addEventListener("click", callOff);
-          b.addEventListener("keydown", callOff);
-        });
         window.setTimeout(
           function () {
-            if (!used) sw.classList.add("calls");
+            sw.classList.add("calls");
           },
           still.matches ? 400 : 1700
         );
