@@ -35,7 +35,7 @@
         --surface-2: #4a1d4f;
         --fg: #fff3ec;
         --dim: #cda9c8;
-        --accent: #ff5c7a;
+        --accent: #d9798e;
         --accent-2: #b98bc9;
         --on-accent: #2a0e2e;
         --line: #5b2a60;
@@ -47,9 +47,9 @@
         --dscale: 1;
         --mini-paper: #fff3ec;
         --mini-ink: #2a0e2e;
-        --mini-fill: #ffd2dc;
+        --mini-fill: #f2d9e0;
         --mini-line: #e4c3d4;
-        --mini-key: #ff5c7a;
+        --mini-key: #d9798e;
         --block-outline: 0 0 0 0 transparent;
       }
 
@@ -272,6 +272,8 @@
         color: var(--on-accent);
       }
       .switch-note {
+        opacity: 0;
+        transition: opacity 320ms var(--ease);
         position: fixed;
         z-index: 59;
         left: 50%;
@@ -286,6 +288,9 @@
         text-align: center;
         max-width: 90vw;
         pointer-events: none;
+      }
+      .switch-note.show {
+        opacity: 1;
       }
 
       /* =========================================================
@@ -469,8 +474,8 @@
          ========================================================= */
       .case {
         display: grid;
-        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
-        gap: 44px;
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.2fr);
+        gap: 40px;
         align-items: center;
         padding: 34px;
         border-radius: var(--radius);
@@ -572,6 +577,119 @@
       }
       .state.on::before {
         background: var(--accent);
+      }
+
+      /* =========================================================
+         Project shots — auto-rotating, pausable
+         ========================================================= */
+      .shots {
+        position: relative;
+        aspect-ratio: 3 / 2;
+        border-radius: calc(var(--radius) - 4px);
+        overflow: hidden;
+        background: var(--surface-2);
+        box-shadow: var(--block-outline);
+      }
+      .shots img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        opacity: 0;
+        transition: opacity 620ms var(--ease);
+      }
+      .shots img.on {
+        opacity: 1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .shots img {
+          transition: none;
+        }
+      }
+
+      /* Wireframe: an image is a crossed placeholder, as it should be */
+      :root[data-mode="wireframe"] .shots {
+        background: var(--surface-2);
+      }
+      :root[data-mode="wireframe"] .shots img {
+        opacity: 0 !important;
+      }
+      :root[data-mode="wireframe"] .shots::after {
+        content: "image";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+        background:
+          linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+          linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px));
+      }
+      :root[data-mode="build"] .shots::after {
+        content: attr(data-src);
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        padding: 4px 7px;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border: 1px solid var(--accent);
+        border-radius: 2px;
+        max-width: calc(100% - 16px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .shot-bar {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 999px;
+        background: color-mix(in srgb, #11060f 62%, transparent);
+        backdrop-filter: blur(6px);
+      }
+      :root[data-mode="wireframe"] .shot-bar {
+        display: none;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+      .dot[aria-selected="true"] {
+        background: #fff;
+      }
+      .playpause {
+        font: inherit;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        line-height: 1;
+        letter-spacing: 0.03em;
+        padding: 4px 7px;
+        margin-left: 2px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+      }
+      .playpause:hover {
+        background: rgba(255, 255, 255, 0.16);
       }
 
       /* =========================================================
@@ -1097,11 +1215,11 @@
 
         <article class="case skin">
           <div class="case-art">
-            <div class="mini skin" aria-hidden="true">
-              <div class="mini-top"></div>
-              <div class="trip">
-                <span class="stop"></span><span class="stop"></span><span class="stop"></span>
-              </div>
+            <div class="shots skin" data-interval="2600" data-src="images/terhal-*.jpg">
+              <img src="images/terhal-1.jpg" alt="Terhal's landing page: a large headline over an illustrated Paris skyline, with a sample trip card." class="on" loading="lazy" decoding="async" width="1200" height="800" />
+              <img src="images/terhal-2.jpg" alt="A three-day Paris itinerary in Terhal, with each day's stops laid out on a timeline." loading="lazy" decoding="async" width="1200" height="800" />
+              <img src="images/terhal-3.jpg" alt="Terhal's saved trips screen, listing the trips kept in the browser." loading="lazy" decoding="async" width="1200" height="800" />
+              <img src="images/terhal-4.jpg" alt="The same Terhal landing page in Arabic, laid out right to left." loading="lazy" decoding="async" width="1200" height="800" />
             </div>
           </div>
           <div>
@@ -1142,12 +1260,10 @@
 
         <article class="case skin">
           <div class="case-art">
-            <div class="mini skin" aria-hidden="true">
-              <div class="mini-top"></div>
-              <div class="gantt">
-                <span class="task"></span><span class="task"></span><span class="task"></span
-                ><span class="task"></span>
-              </div>
+            <div class="shots skin" data-interval="2600" data-src="images/buildtrack-*.jpg">
+              <img src="images/buildtrack-1.jpg" alt="BuildTrack's dashboard: active project counts, an overall progress ring, a project list and an income-versus-expenses chart." class="on" loading="lazy" decoding="async" width="1200" height="800" />
+              <img src="images/buildtrack-2.jpg" alt="BuildTrack's projects screen, with status filters and a card per construction project." loading="lazy" decoding="async" width="1200" height="800" />
+              <img src="images/buildtrack-3.jpg" alt="A BuildTrack project in detail: construction phases down one side, the selected phase's progress, tasks, team and documents beside it." loading="lazy" decoding="async" width="1200" height="800" />
             </div>
           </div>
           <div>
@@ -1197,12 +1313,9 @@
 
         <article class="case skin">
           <div class="case-art">
-            <div class="mini skin" aria-hidden="true">
-              <div class="mini-top"></div>
-              <div class="listing">
-                <div class="rail"><span></span><span></span><span></span><span></span></div>
-                <div class="cards"><div></div><div></div><div></div><div></div></div>
-              </div>
+            <div class="shots skin" data-interval="2600" data-src="images/baity-*.jpg">
+              <img src="images/baity-1.jpg" alt="Baity's home page in Arabic: a search bar with filters for governorate, property type, listing type and maximum price." class="on" loading="lazy" decoding="async" width="1200" height="800" />
+              <img src="images/baity-2.jpg" alt="Browsing Baity by governorate: a card for each of Jordan's twelve governorates." loading="lazy" decoding="async" width="1200" height="800" />
             </div>
           </div>
           <div>
@@ -1405,9 +1518,15 @@
           build: "The structure underneath."
         };
 
+        var noteTimer = null;
         function setMode(mode, focus) {
           root.setAttribute("data-mode", mode);
           note.textContent = notes[mode];
+          note.classList.add("show");
+          if (noteTimer) window.clearTimeout(noteTimer);
+          noteTimer = window.setTimeout(function () {
+            note.classList.remove("show");
+          }, 2600);
           buttons.forEach(function (b) {
             var on = b.dataset.set === mode;
             b.setAttribute("aria-checked", on ? "true" : "false");
@@ -1430,8 +1549,85 @@
 
         setMode("design", false);
 
-        // One orchestrated moment: the page assembles itself, once.
         var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        // ---- project shots: cross-fade, pausable, keyboard-reachable ----
+        Array.prototype.forEach.call(document.querySelectorAll(".shots"), function (box) {
+          var imgs = Array.prototype.slice.call(box.querySelectorAll("img"));
+          if (imgs.length < 2) return;
+
+          var at = 0;
+          var timer = null;
+          var wanted = !still.matches; // reduced motion: start paused
+          var every = parseInt(box.dataset.interval, 10) || 2600;
+
+          var bar = document.createElement("div");
+          bar.className = "shot-bar";
+          var tabs = document.createElement("div");
+          tabs.style.display = "flex";
+          tabs.style.gap = "6px";
+          tabs.setAttribute("role", "tablist");
+          tabs.setAttribute("aria-label", "Choose a screen");
+          bar.appendChild(tabs);
+
+          var dots = imgs.map(function (img, i) {
+            var d = document.createElement("button");
+            d.type = "button";
+            d.className = "dot";
+            d.setAttribute("role", "tab");
+            d.setAttribute("aria-label", "Screen " + (i + 1) + " of " + imgs.length);
+            d.addEventListener("click", function () {
+              show(i);
+              pause();
+            });
+            tabs.appendChild(d);
+            return d;
+          });
+
+          var pp = document.createElement("button");
+          pp.type = "button";
+          pp.className = "playpause";
+          bar.appendChild(pp);
+          box.appendChild(bar);
+
+          function show(i) {
+            at = (i + imgs.length) % imgs.length;
+            imgs.forEach(function (im, n) {
+              im.classList.toggle("on", n === at);
+            });
+            dots.forEach(function (d, n) {
+              d.setAttribute("aria-selected", n === at ? "true" : "false");
+            });
+          }
+          function run() {
+            stop();
+            if (wanted) timer = window.setInterval(function () { show(at + 1); }, every);
+            pp.textContent = wanted ? "Pause" : "Play";
+            pp.setAttribute("aria-label", wanted ? "Pause the screens" : "Play the screens");
+          }
+          function stop() {
+            if (timer) window.clearInterval(timer);
+            timer = null;
+          }
+          function pause() {
+            wanted = false;
+            run();
+          }
+
+          pp.addEventListener("click", function () {
+            wanted = !wanted;
+            run();
+          });
+          box.addEventListener("mouseenter", stop);
+          box.addEventListener("mouseleave", run);
+          box.addEventListener("focusin", stop);
+          box.addEventListener("focusout", run);
+
+          show(0);
+          run();
+        });
+
+        // One orchestrated moment: the page assembles itself, once.
         if (!still.matches) {
           setMode("wireframe", false);
           window.setTimeout(function () {
