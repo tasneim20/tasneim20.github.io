@@ -1,30 +1,106 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="design">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tasneem Khlifat — Software Developer & UI/UX Designer</title>
+    <title>Tasneem Khlifat — Software Developer &amp; UI/UX Designer</title>
     <meta
       name="description"
-      content="Tasneem Khlifat is a software developer and UI/UX designer in Amman. She designs interfaces in Figma and builds them in React, Angular and Spring Boot."
+      content="Tasneem Khlifat is a software developer and UI/UX designer in Amman. This portfolio can be read as a wireframe, a finished design, or an inspected build."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,600;12..96,75..100,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <style>
+      /* =========================================================
+         Three states of the same page: wireframe, design, build.
+         Everything below is driven by :root[data-mode].
+         ========================================================= */
+
       :root {
-        --ink: #211a22;
-        --paper: #f7f3f5;
-        --rose: #a3415a;
-        --rose-soft: #d8b4bf;
-        --rose-wash: #efe2e7;
-        --clay: #6b5666;
-        --line: #e2d7dc;
-        --serif: Fraunces, "Iowan Old Style", Georgia, serif;
-        --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+        --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+        --grotesque: "Bricolage Grotesque", "Instrument Sans", Arial, sans-serif;
+        --ease: cubic-bezier(0.22, 0.75, 0.3, 1);
+        --step: 420ms;
+      }
+
+      /* ---------- DESIGN (the finished thing) ---------- */
+      :root[data-mode="design"] {
+        --bg: #2a0e2e;
+        --surface: #3a1540;
+        --surface-2: #4a1d4f;
+        --fg: #fff3ec;
+        --dim: #cda9c8;
+        --accent: #ff5c7a;
+        --accent-2: #b98bc9;
+        --on-accent: #2a0e2e;
+        --line: #5b2a60;
+        --radius: 14px;
+        --display: var(--grotesque);
+        --body: var(--sans);
+        --display-weight: 800;
+        --display-tracking: -0.035em;
+        --dscale: 1;
+        --mini-paper: #fff3ec;
+        --mini-ink: #2a0e2e;
+        --mini-fill: #ffd2dc;
+        --mini-line: #e4c3d4;
+        --mini-key: #ff5c7a;
+        --block-outline: 0 0 0 0 transparent;
+      }
+
+      /* ---------- WIREFRAME (where it starts) ---------- */
+      :root[data-mode="wireframe"] {
+        --bg: #e8e8e5;
+        --surface: #e8e8e5;
+        --surface-2: #dedeDA;
+        --fg: #2f2f2d;
+        --dim: #5e5e58;
+        --accent: #8d8d87;
+        --accent-2: #8d8d87;
+        --on-accent: #ffffff;
+        --line: #b4b4ae;
+        --radius: 0px;
+        --display: var(--sans);
+        --body: var(--sans);
+        --display-weight: 600;
+        --display-tracking: -0.01em;
+        --dscale: 0.68;
+        --mini-paper: #f4f4f2;
+        --mini-ink: #8d8d87;
+        --mini-fill: #d6d6d1;
+        --mini-line: #c4c4bf;
+        --mini-key: #9c9c96;
+        --block-outline: 0 0 0 1px #c2c2bc;
+      }
+
+      /* ---------- BUILD (what it is underneath) ---------- */
+      :root[data-mode="build"] {
+        --bg: #12091a;
+        --surface: #1a0f26;
+        --surface-2: #231634;
+        --fg: #e6e1f2;
+        --dim: #9b92b8;
+        --accent: #7cf5c4;
+        --accent-2: #8ab4ff;
+        --on-accent: #12091a;
+        --line: #3a2f52;
+        --radius: 3px;
+        --display: var(--mono);
+        --body: var(--mono);
+        --display-weight: 500;
+        --display-tracking: -0.02em;
+        --dscale: 0.54;
+        --mini-paper: #1a0f26;
+        --mini-ink: #7cf5c4;
+        --mini-fill: #2b1c3d;
+        --mini-line: #3a2f52;
+        --mini-key: #8ab4ff;
+        --block-outline: 0 0 0 1px #3a2f52;
       }
 
       *,
@@ -39,31 +115,52 @@
 
       body {
         margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--sans);
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--body);
         font-size: 17px;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+        transition:
+          background-color var(--step) var(--ease),
+          color var(--step) var(--ease);
+      }
+
+      /* Everything that re-skins between states */
+      .skin {
+        transition:
+          background-color var(--step) var(--ease),
+          color var(--step) var(--ease),
+          border-color var(--step) var(--ease),
+          box-shadow var(--step) var(--ease),
+          border-radius var(--step) var(--ease),
+          letter-spacing var(--step) var(--ease);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        body,
+        .skin {
+          transition: none;
+        }
       }
 
       a {
         color: inherit;
       }
-
       ::selection {
-        background: var(--rose);
-        color: var(--paper);
+        background: var(--accent);
+        color: var(--on-accent);
       }
-
       :focus-visible {
-        outline: 2px solid var(--rose);
+        outline: 2px solid var(--accent);
         outline-offset: 3px;
-        border-radius: 2px;
       }
 
       .wrap {
-        width: min(1140px, 90%);
+        width: min(1180px, 90%);
         margin-inline: auto;
       }
 
@@ -72,484 +169,510 @@
         left: -9999px;
       }
       .skip:focus {
-        left: 50%;
-        top: 12px;
-        transform: translateX(-50%);
-        z-index: 50;
-        background: var(--ink);
-        color: var(--paper);
+        left: 16px;
+        top: 16px;
+        z-index: 90;
+        background: var(--accent);
+        color: var(--on-accent);
         padding: 10px 16px;
-        border-radius: 4px;
       }
 
-      /* ---------- masthead ---------- */
+      /* =========================================================
+         Annotation chips — the label a block carries in each state
+         ========================================================= */
+      [data-wf]::before,
+      [data-el]::before {
+        display: none;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        padding: 5px 8px;
+        margin-bottom: 14px;
+        border: 1px solid var(--line);
+        color: var(--dim);
+        border-radius: 2px;
+        width: max-content;
+        max-width: 100%;
+      }
+      :root[data-mode="wireframe"] [data-wf]::before {
+        display: block;
+        content: attr(data-wf);
+      }
+      :root[data-mode="build"] [data-el]::before {
+        display: block;
+        content: attr(data-el);
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* Structural outlines, only where they mean something */
+      :root[data-mode="wireframe"] .block,
+      :root[data-mode="build"] .block {
+        box-shadow: var(--block-outline);
+        padding: 18px;
+        border-radius: var(--radius);
+      }
+
+      /* Column guides, build state only */
+      :root[data-mode="build"] main {
+        background-image: repeating-linear-gradient(
+          to right,
+          color-mix(in srgb, var(--accent) 7%, transparent) 0 1px,
+          transparent 1px 10%
+        );
+      }
+
+      /* =========================================================
+         State switch
+         ========================================================= */
+      .switch {
+        position: fixed;
+        z-index: 60;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: stretch;
+        gap: 2px;
+        padding: 4px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      :root[data-mode="wireframe"] .switch {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .switch button {
+        font: inherit;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        letter-spacing: 0.01em;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--dim);
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 200ms var(--ease),
+          color 200ms var(--ease);
+      }
+      :root[data-mode="wireframe"] .switch button {
+        border-radius: 0;
+      }
+      .switch button:hover {
+        color: var(--fg);
+      }
+      .switch button[aria-checked="true"] {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+      .switch-note {
+        position: fixed;
+        z-index: 59;
+        left: 50%;
+        bottom: 70px;
+        transform: translateX(-50%);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--dim);
+        background: var(--bg);
+        padding: 4px 10px;
+        border-radius: 2px;
+        text-align: center;
+        max-width: 90vw;
+        pointer-events: none;
+      }
+
+      /* =========================================================
+         Masthead
+         ========================================================= */
       .masthead {
         position: sticky;
         top: 0;
-        z-index: 20;
-        background: color-mix(in srgb, var(--paper) 92%, transparent);
-        backdrop-filter: blur(10px);
+        z-index: 40;
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--line);
       }
-
       .masthead-inner {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 20px;
-        padding: 18px 0;
+        padding: 16px 0;
       }
-
-      .wordmark {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 20px;
-        letter-spacing: -0.01em;
+      .mark {
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: 19px;
+        letter-spacing: var(--display-tracking);
         text-decoration: none;
       }
-      .wordmark i {
-        font-style: italic;
-        font-weight: 300;
-        color: var(--rose);
-      }
-
       .menu {
         display: flex;
-        gap: 26px;
+        gap: 24px;
         font-size: 15px;
       }
       .menu a {
         text-decoration: none;
-        color: var(--clay);
+        color: var(--dim);
         padding-bottom: 2px;
         border-bottom: 1px solid transparent;
-        transition: color 0.18s, border-color 0.18s;
       }
       .menu a:hover {
-        color: var(--ink);
-        border-bottom-color: var(--rose);
+        color: var(--fg);
+        border-bottom-color: var(--accent);
       }
 
-      /* ---------- hero ---------- */
+      /* =========================================================
+         Hero
+         ========================================================= */
       .hero {
+        padding: 86px 0 76px;
+      }
+      .hero-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-        gap: 64px;
-        align-items: center;
-        padding: 92px 0 84px;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: end;
       }
-
       .hero h1 {
-        font-family: var(--serif);
-        font-weight: 300;
-        font-size: clamp(40px, 6.4vw, 74px);
-        font-variation-settings: "SOFT" 40, "WONK" 1, "opsz" 120;
-        line-height: 1.02;
-        letter-spacing: -0.025em;
-        margin: 0 0 26px;
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: calc(clamp(44px, 8vw, 96px) * var(--dscale));
+        font-variation-settings: "wdth" 88, "opsz" 72;
+        line-height: 0.94;
+        letter-spacing: var(--display-tracking);
+        margin: 0 0 28px;
+        text-wrap: balance;
+        overflow-wrap: break-word;
       }
-      .hero h1 .l1,
-      .hero h1 .l2 {
+      .hero h1 span {
         display: block;
       }
-      .hero h1 .l2 {
-        font-weight: 600;
-        font-style: italic;
-        text-indent: 0.06em;
+      .hero h1 .alt {
+        color: var(--accent);
       }
-
-      .hero .lede {
-        max-width: 46ch;
+      :root[data-mode="wireframe"] .hero h1 .alt {
+        color: inherit;
+      }
+      .lede {
+        max-width: 48ch;
         font-size: 18px;
-        color: var(--clay);
+        color: var(--dim);
         margin: 0;
       }
-      .hero .lede strong {
-        color: var(--ink);
+      .lede b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      .facts {
+        padding: 24px;
+        background: var(--accent);
+        color: var(--on-accent);
+        border-radius: var(--radius);
+      }
+      :root[data-mode="wireframe"] .facts,
+      :root[data-mode="build"] .facts {
+        background: var(--surface);
+        color: var(--fg);
+        box-shadow: var(--block-outline);
+      }
+      .facts dl {
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .facts dt {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        opacity: 0.72;
+        margin-bottom: 2px;
+      }
+      .facts dd {
+        margin: 0;
+        font-size: 16px;
         font-weight: 500;
+        line-height: 1.35;
       }
 
       .cta-row {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 32px;
+        margin-top: 30px;
       }
-
       .btn {
         font: inherit;
-        font-weight: 500;
+        font-weight: 600;
         text-decoration: none;
-        padding: 13px 22px;
-        border-radius: 2px;
-        border: 1px solid var(--ink);
-        transition: background 0.18s, color 0.18s;
+        padding: 13px 24px;
+        border-radius: 999px;
+        border: 1px solid var(--fg);
+        color: var(--fg);
+      }
+      :root[data-mode="wireframe"] .btn,
+      :root[data-mode="build"] .btn {
+        border-radius: var(--radius);
       }
       .btn-solid {
-        background: var(--ink);
-        color: var(--paper);
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
       }
-      .btn-solid:hover {
-        background: var(--rose);
-        border-color: var(--rose);
-      }
-      .btn-quiet:hover {
-        background: var(--ink);
-        color: var(--paper);
+      .btn:hover {
+        background: var(--fg);
+        color: var(--bg);
+        border-color: var(--fg);
       }
 
-      .hero-meta {
-        margin-top: 48px;
-        padding-top: 20px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px 40px;
-        font-size: 14px;
-        color: var(--clay);
-      }
-      .hero-meta b {
-        font-weight: 500;
-        color: var(--ink);
-      }
-
-      /* ---------- hero artifact: a miniature screen being designed ---------- */
-      .artifact {
-        position: relative;
-        width: min(250px, 100%);
-        margin-inline: auto;
-        aspect-ratio: 9 / 16.2;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 26px;
-        box-shadow: 14px 14px 0 var(--rose-wash);
-        padding: 20px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-      }
-      .artifact::after {
-        content: "";
-        position: absolute;
-        inset: 7px;
-        border-radius: 20px;
-        border: 1px dashed var(--rose-soft);
-        pointer-events: none;
-      }
-      .art-bar {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      .art-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--rose-soft);
-      }
-      .art-title {
-        height: 12px;
-        width: 58%;
-        background: var(--ink);
-        border-radius: 1px;
-      }
-      .art-sub {
-        height: 7px;
-        width: 40%;
-        background: var(--line);
-        border-radius: 1px;
-      }
-      .art-block {
-        flex: 1;
-        min-height: 72px;
-        background: var(--rose-wash);
-        border-radius: 3px;
-      }
-      .art-chips {
-        display: flex;
-        gap: 6px;
-      }
-      .art-chips span {
-        height: 16px;
-        flex: 1;
-        border: 1px solid var(--line);
-        border-radius: 99px;
-      }
-      .art-chips span:first-child {
-        border-color: var(--rose);
-        background: var(--rose-wash);
-      }
-      .art-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .art-row {
-        height: 7px;
-        background: var(--line);
-        border-radius: 1px;
-      }
-      .art-row:nth-child(2) {
-        width: 82%;
-      }
-      .art-row:nth-child(3) {
-        width: 64%;
-      }
-      .art-btn {
-        height: 30px;
-        background: var(--rose);
-        border-radius: 3px;
-        margin-top: auto;
-      }
-      .art-note {
-        position: absolute;
-        right: -126px;
-        bottom: 22px;
-        background: var(--ink);
-        color: var(--paper);
-        font-size: 11.5px;
-        line-height: 1.3;
-        padding: 7px 10px;
-        border-radius: 2px;
-        max-width: 136px;
-      }
-      .art-note::before {
-        content: "";
-        position: absolute;
-        left: -4px;
-        top: 12px;
-        width: 9px;
-        height: 9px;
-        background: var(--ink);
-        transform: rotate(45deg);
-      }
-
-      /* ---------- generic section ---------- */
+      /* =========================================================
+         Sections
+         ========================================================= */
       .section {
-        padding: 76px 0;
+        padding: 74px 0;
         border-top: 1px solid var(--line);
       }
-
       .section-head {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 24px;
+        gap: 28px;
         flex-wrap: wrap;
         margin-bottom: 44px;
       }
       .section-head h2 {
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size: clamp(27px, 3.4vw, 38px);
-        letter-spacing: -0.02em;
-        line-height: 1.1;
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: calc(clamp(30px, 4.4vw, 50px) * var(--dscale));
+        font-variation-settings: "wdth" 90;
+        letter-spacing: var(--display-tracking);
+        line-height: 1;
         margin: 0;
       }
       .section-head p {
         margin: 0;
         max-width: 42ch;
-        color: var(--clay);
+        color: var(--dim);
         font-size: 16px;
       }
 
-      /* ---------- about ---------- */
-      .about-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 56px;
-      }
-      .about-grid p {
-        margin: 0 0 18px;
-        max-width: 58ch;
-      }
-      .about-grid p:last-child {
-        margin-bottom: 0;
-      }
-      .pull {
-        font-family: var(--serif);
-        font-weight: 300;
-        font-style: italic;
-        font-size: clamp(22px, 2.6vw, 30px);
-        line-height: 1.3;
-        letter-spacing: -0.015em;
-        color: var(--rose);
-        margin: 0;
-        align-self: start;
-        padding-left: 24px;
-        border-left: 2px solid var(--rose-soft);
-      }
-
-      /* ---------- work ---------- */
+      /* =========================================================
+         Cases — alternating bands
+         ========================================================= */
       .case {
         display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
         gap: 44px;
-        padding: 40px 0;
-        border-top: 1px solid var(--line);
-        align-items: start;
+        align-items: center;
+        padding: 34px;
+        border-radius: var(--radius);
+        background: var(--surface);
+        margin-bottom: 20px;
       }
-      .case:first-of-type {
-        border-top: 0;
-        padding-top: 0;
+      .case:nth-of-type(even) {
+        background: var(--surface-2);
       }
-
-      .case-body h3 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 25px;
-        letter-spacing: -0.015em;
-        margin: 0 0 4px;
+      .case:nth-of-type(even) .case-art {
+        order: 2;
       }
-      .case-kind {
+      :root[data-mode="wireframe"] .case {
+        background: transparent;
+        box-shadow: var(--block-outline);
+      }
+      .case h3 {
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: calc(clamp(26px, 3.2vw, 38px) * var(--dscale));
+        font-variation-settings: "wdth" 92;
+        letter-spacing: var(--display-tracking);
+        line-height: 1.04;
+        margin: 0 0 6px;
+      }
+      .kind {
         margin: 0 0 16px;
-        font-size: 14.5px;
-        color: var(--rose);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+        color: var(--accent);
       }
-      .case-body > p {
+      :root[data-mode="wireframe"] .kind {
+        color: var(--dim);
+      }
+      .case > div > p {
         margin: 0 0 18px;
-        max-width: 60ch;
-        color: var(--clay);
+        max-width: 56ch;
+        color: var(--dim);
       }
-
       .did {
         margin: 0 0 22px;
         padding: 0;
         list-style: none;
         display: grid;
-        gap: 7px;
-        max-width: 60ch;
+        gap: 8px;
+        max-width: 58ch;
         font-size: 15.5px;
       }
       .did li {
-        padding-left: 22px;
         position: relative;
+        padding-left: 20px;
       }
       .did li::before {
         content: "";
         position: absolute;
         left: 0;
-        top: 0.62em;
-        width: 10px;
-        height: 1px;
-        background: var(--rose);
+        top: 0.58em;
+        width: 9px;
+        height: 2px;
+        background: var(--accent);
       }
-
-      .case-foot {
+      .foot {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px 22px;
-      }
-      .stack {
-        font-size: 13.5px;
-        color: var(--clay);
+        gap: 10px 20px;
       }
       .link {
-        font-weight: 500;
-        font-size: 15.5px;
+        font-weight: 600;
+        font-size: 15px;
         text-decoration: none;
-        border-bottom: 1px solid var(--rose-soft);
+        color: var(--fg);
+        border-bottom: 2px solid var(--accent);
         padding-bottom: 1px;
-        transition: border-color 0.18s, color 0.18s;
       }
       .link:hover {
-        color: var(--rose);
-        border-bottom-color: var(--rose);
+        color: var(--accent);
       }
-
+      .stack {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
+      }
       .state {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        font-size: 13px;
-        color: var(--clay);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--dim);
       }
       .state::before {
         content: "";
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        border: 1px solid var(--rose);
+        border: 1px solid var(--accent);
       }
-      .state.shipped::before {
-        background: var(--rose);
+      .state.on::before {
+        background: var(--accent);
       }
 
-      /* ---------- miniature product screens ---------- */
+      /* =========================================================
+         Miniature screens
+         ========================================================= */
       .mini {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 3px;
+        max-width: 400px;
+        background: var(--mini-paper);
+        border: 1px solid var(--mini-line);
+        border-radius: calc(var(--radius) - 4px);
         aspect-ratio: 5 / 4;
-        padding: 14px;
+        padding: 16px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 11px;
         overflow: hidden;
+        position: relative;
+      }
+      :root[data-mode="wireframe"] .mini::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to top right, transparent calc(50% - 0.5px), var(--mini-line) 50%, transparent calc(50% + 0.5px)),
+          linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--mini-line) 50%, transparent calc(50% + 0.5px));
       }
       .mini-top {
         height: 6px;
-        width: 44%;
-        background: var(--ink);
-        border-radius: 1px;
+        width: 42%;
+        background: var(--mini-ink);
         flex: none;
       }
 
-      /* Terhal: a day-by-day itinerary */
       .trip {
         display: grid;
         gap: 9px;
         align-content: space-between;
         flex: 1;
         position: relative;
-        padding-left: 16px;
+        padding-left: 17px;
       }
       .trip::before {
         content: "";
         position: absolute;
         left: 3px;
-        top: 5px;
-        bottom: 5px;
+        top: 6px;
+        bottom: 6px;
         width: 1px;
-        background: var(--rose-soft);
+        background: var(--mini-key);
       }
       .stop {
         position: relative;
         height: 15px;
-        background: var(--rose-wash);
-        border-radius: 2px;
-      }
-      .stop::after {
-        content: "";
-        position: absolute;
-        left: -13px;
-        top: 15px;
-        bottom: -9px;
-        width: 1px;
+        background: var(--mini-fill);
       }
       .stop::before {
         content: "";
         position: absolute;
-        left: -16px;
+        left: -17px;
         top: 4px;
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--rose);
+        background: var(--mini-key);
       }
       .stop:nth-child(2) {
-        width: 86%;
+        width: 85%;
       }
       .stop:nth-child(3) {
-        width: 70%;
-        background: var(--line);
-      }
-      .stop:nth-child(3)::before {
-        background: var(--rose-soft);
+        width: 68%;
+        background: var(--mini-line);
       }
 
-      /* Baity: filter rail + listing grid */
+      .gantt {
+        display: grid;
+        gap: 9px;
+        flex: 1;
+        align-content: space-evenly;
+      }
+      .task {
+        height: 13px;
+        background: var(--mini-fill);
+      }
+      .task:nth-child(1) {
+        width: 62%;
+        background: var(--mini-key);
+      }
+      .task:nth-child(2) {
+        width: 45%;
+        margin-left: 22%;
+      }
+      .task:nth-child(3) {
+        width: 52%;
+        margin-left: 40%;
+        background: var(--mini-line);
+      }
+      .task:nth-child(4) {
+        width: 30%;
+        margin-left: 12%;
+      }
+
       .listing {
         display: grid;
         grid-template-columns: 34px minmax(0, 1fr);
@@ -563,148 +686,36 @@
       }
       .rail span {
         height: 6px;
-        background: var(--line);
-        border-radius: 1px;
+        background: var(--mini-line);
+      }
+      .rail span:first-child {
+        background: var(--mini-key);
       }
       .rail span:nth-child(4) {
         width: 62%;
       }
-      .rail span:first-child {
-        background: var(--rose);
-      }
       .cards {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        align-content: start;
-      }
-      .cards {
         grid-template-rows: 1fr 1fr;
+        gap: 8px;
       }
       .cards div {
-        border: 1px solid var(--line);
-        border-radius: 2px;
+        border: 1px solid var(--mini-line);
         display: flex;
         flex-direction: column;
       }
       .cards div::before {
         content: "";
         flex: 1 1 60%;
-        background: var(--rose-wash);
-      }
-      .cards div:nth-child(3)::before {
-        background: var(--line);
+        background: var(--mini-fill);
       }
 
-      /* BuildTrack: staggered task bars */
-      .gantt {
-        display: grid;
-        gap: 9px;
-        flex: 1;
-        align-content: space-evenly;
-      }
-      .task {
-        height: 13px;
-        border-radius: 2px;
-        background: var(--rose-wash);
-      }
-      .task:nth-child(1) {
-        width: 64%;
-        background: var(--rose);
-      }
-      .task:nth-child(2) {
-        width: 46%;
-        margin-left: 22%;
-      }
-      .task:nth-child(3) {
-        width: 52%;
-        margin-left: 40%;
-        background: var(--line);
-      }
-      .task:nth-child(4) {
-        width: 30%;
-        margin-left: 14%;
-      }
-
-      /* ---------- process (a real sequence: shown as a path) ---------- */
-      .path {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0;
-      }
-      .stage {
-        padding: 0 24px 0 0;
-        position: relative;
-      }
-      .stage + .stage {
-        padding-left: 24px;
-      }
-      .stage::before {
-        content: "";
-        display: block;
-        height: 1px;
-        background: var(--rose-soft);
-        margin-bottom: 18px;
-      }
-      .stage::after {
-        content: "";
-        position: absolute;
-        top: -4px;
-        left: 0;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--paper);
-        border: 1px solid var(--rose);
-      }
-      .stage:last-child::after {
-        background: var(--rose);
-      }
-      .stage h3 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 18px;
-        margin: 0 0 8px;
-      }
-      .stage p {
-        margin: 0;
-        font-size: 15px;
-        color: var(--clay);
-      }
-
-      /* ---------- toolkit ---------- */
-      .kit {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 36px;
-      }
-      .kit-col h3 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 19px;
-        margin: 0 0 6px;
-      }
-      .kit-col > p {
-        margin: 0 0 16px;
-        font-size: 14.5px;
-        color: var(--clay);
-      }
-      .kit-col ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: grid;
-        gap: 6px;
-        font-size: 15.5px;
-      }
-      .kit-col li {
-        padding-top: 7px;
-        border-top: 1px solid var(--line);
-      }
-
-      /* ---------- secondary project items ---------- */
+      /* =========================================================
+         Secondary projects
+         ========================================================= */
       .subhead {
-        margin: 58px 0 30px;
+        margin: 56px 0 28px;
         padding-top: 34px;
         border-top: 1px solid var(--line);
         display: flex;
@@ -714,130 +725,253 @@
         flex-wrap: wrap;
       }
       .subhead h3 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 23px;
-        letter-spacing: -0.015em;
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: 26px;
+        letter-spacing: var(--display-tracking);
         margin: 0;
       }
       .subhead p {
         margin: 0;
         max-width: 44ch;
         font-size: 15.5px;
-        color: var(--clay);
+        color: var(--dim);
       }
       .items {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 30px;
+        gap: 24px;
       }
       .item {
-        border-top: 2px solid var(--ink);
-        padding-top: 14px;
+        padding: 22px;
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      :root[data-mode="wireframe"] .item {
+        background: transparent;
+        box-shadow: var(--block-outline);
       }
       .item h4 {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 18.5px;
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: 19px;
+        letter-spacing: var(--display-tracking);
         margin: 0 0 8px;
       }
       .item p {
         margin: 0 0 14px;
         font-size: 15px;
-        color: var(--clay);
+        color: var(--dim);
       }
 
-      /* ---------- contact ---------- */
-      .contact {
-        padding: 86px 0 76px;
-        border-top: 1px solid var(--line);
+      /* =========================================================
+         About
+         ========================================================= */
+      .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 52px;
       }
-      .contact h2 {
-        font-family: var(--serif);
-        font-weight: 300;
-        font-size: clamp(32px, 4.8vw, 54px);
-        font-variation-settings: "SOFT" 40, "WONK" 1;
-        letter-spacing: -0.025em;
-        line-height: 1.08;
-        margin: 0 0 20px;
-        max-width: 18ch;
+      .about p {
+        margin: 0 0 18px;
+        max-width: 56ch;
       }
-      .contact p {
-        max-width: 50ch;
-        color: var(--clay);
+      .about p:last-child {
+        margin-bottom: 0;
+      }
+      .pull {
+        align-self: start;
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: calc(clamp(24px, 3vw, 36px) * var(--dscale));
+        font-variation-settings: "wdth" 90;
+        line-height: 1.12;
+        letter-spacing: var(--display-tracking);
+        color: var(--accent);
         margin: 0;
       }
 
+      /* =========================================================
+         Process
+         ========================================================= */
+      .path {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .stage {
+        padding-right: 24px;
+        position: relative;
+      }
+      .stage + .stage {
+        padding-left: 24px;
+      }
+      .stage::before {
+        content: "";
+        display: block;
+        height: 2px;
+        background: var(--line);
+        margin-bottom: 18px;
+      }
+      .stage::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--accent);
+      }
+      .stage:last-child::after {
+        background: var(--accent);
+      }
+      .stage h3 {
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: 19px;
+        letter-spacing: var(--display-tracking);
+        margin: 0 0 8px;
+      }
+      .stage p {
+        margin: 0;
+        font-size: 15px;
+        color: var(--dim);
+      }
+
+      /* =========================================================
+         Toolkit
+         ========================================================= */
+      .kit {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 34px;
+      }
+      .kit h3 {
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: 18px;
+        letter-spacing: var(--display-tracking);
+        margin: 0 0 12px;
+      }
+      .kit ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .kit li {
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--dim);
+      }
+      :root[data-mode="wireframe"] .kit li,
+      :root[data-mode="build"] .kit li {
+        border-radius: var(--radius);
+      }
+
+      /* =========================================================
+         Contact
+         ========================================================= */
+      .contact {
+        margin: 74px 0 0;
+        padding: 64px 40px;
+        border-radius: var(--radius);
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+      :root[data-mode="wireframe"] .contact,
+      :root[data-mode="build"] .contact {
+        background: var(--surface);
+        color: var(--fg);
+        box-shadow: var(--block-outline);
+      }
+      .contact h2 {
+        font-family: var(--display);
+        font-weight: var(--display-weight);
+        font-size: calc(clamp(32px, 5.4vw, 64px) * var(--dscale));
+        font-variation-settings: "wdth" 88;
+        letter-spacing: var(--display-tracking);
+        line-height: 0.98;
+        margin: 0 0 20px;
+        max-width: 17ch;
+      }
+      .contact p {
+        max-width: 50ch;
+        margin: 0;
+        opacity: 0.86;
+      }
+      .contact .btn {
+        border-color: var(--on-accent);
+        color: var(--on-accent);
+      }
+      .contact .btn-solid {
+        background: var(--on-accent);
+        color: var(--accent);
+      }
+      .contact .btn:hover {
+        background: var(--on-accent);
+        color: var(--accent);
+      }
+      :root[data-mode="wireframe"] .contact .btn,
+      :root[data-mode="build"] .contact .btn {
+        border-color: var(--fg);
+        color: var(--fg);
+      }
+      :root[data-mode="wireframe"] .contact .btn-solid,
+      :root[data-mode="build"] .contact .btn-solid {
+        background: var(--accent);
+        color: var(--on-accent);
+        border-color: var(--accent);
+      }
+
       .footer {
-        padding: 24px 0 36px;
-        border-top: 1px solid var(--line);
+        padding: 30px 0 110px;
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         gap: 12px;
-        font-size: 14px;
-        color: var(--clay);
-      }
-      .footer a {
-        text-decoration: none;
-        border-bottom: 1px solid var(--line);
-      }
-      .footer a:hover {
-        border-bottom-color: var(--rose);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--dim);
       }
 
-      /* ---------- one orchestrated load ---------- */
-      @media (prefers-reduced-motion: no-preference) {
-        .rise {
-          animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
-        }
-        .rise-1 {
-          animation-delay: 0.05s;
-        }
-        .rise-2 {
-          animation-delay: 0.17s;
-        }
-        .rise-3 {
-          animation-delay: 0.29s;
-        }
-        .rise-4 {
-          animation-delay: 0.41s;
-        }
-        @keyframes rise {
-          from {
-            opacity: 0;
-            transform: translateY(14px);
-          }
-          to {
-            opacity: 1;
-            transform: none;
-          }
-        }
-      }
-
-      /* ---------- responsive ---------- */
-      @media (max-width: 980px) {
+      /* =========================================================
+         Responsive
+         ========================================================= */
+      @media (max-width: 1000px) {
         .hero {
-          grid-template-columns: 1fr;
-          gap: 48px;
-          padding: 64px 0 56px;
+          padding: 60px 0 56px;
         }
-        .artifact {
-          max-width: 360px;
-          box-shadow: 12px 12px 0 var(--rose-wash);
-        }
-        .about-grid {
+        .hero-grid {
           grid-template-columns: 1fr;
-          gap: 32px;
+          gap: 40px;
+          align-items: start;
+        }
+        .case {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        .case:nth-of-type(even) .case-art {
+          order: 0;
+        }
+        .case-art {
+          max-width: 340px;
+        }
+        .about {
+          grid-template-columns: 1fr;
+          gap: 30px;
         }
         .path {
           grid-template-columns: 1fr 1fr;
-          gap: 32px 0;
+          gap: 30px 0;
         }
+        .items,
         .kit {
-          grid-template-columns: 1fr 1fr;
-        }
-        .items {
           grid-template-columns: 1fr 1fr;
         }
       }
@@ -846,66 +980,43 @@
         body {
           font-size: 16px;
         }
-        .menu {
-          gap: 18px;
-          font-size: 14px;
-        }
         .masthead-inner {
           flex-direction: column;
           align-items: flex-start;
           gap: 6px;
           padding: 12px 0 10px;
         }
-        .wordmark {
-          font-size: 18px;
-          white-space: nowrap;
-        }
-        .wordmark i {
-          display: none;
-        }
-        .artifact {
-          width: min(240px, 100%);
-          margin-inline: 0;
-        }
-        .art-note {
-          right: -40px;
-          max-width: 118px;
+        .menu {
+          gap: 16px;
+          font-size: 14px;
         }
         .section {
-          padding: 56px 0;
+          padding: 54px 0;
         }
         .case {
-          grid-template-columns: 1fr;
-          gap: 22px;
-          padding: 32px 0;
+          padding: 22px;
         }
-        .mini {
-          max-width: 280px;
+        .items,
+        .kit {
+          grid-template-columns: 1fr;
         }
         .path {
           grid-template-columns: 1fr;
-          gap: 28px;
+          gap: 26px;
         }
         .stage,
         .stage + .stage {
           padding: 0;
         }
-        .kit {
-          grid-template-columns: 1fr;
-          gap: 28px;
-        }
-        .items {
-          grid-template-columns: 1fr;
-          gap: 26px;
-        }
-        .subhead {
-          margin-top: 44px;
-        }
-        .art-note {
-          right: -8px;
-        }
         .contact {
-          padding: 60px 0 52px;
+          padding: 42px 24px;
+        }
+        .switch button {
+          padding: 9px 12px;
+          font-size: 12px;
+        }
+        .switch-note {
+          display: none;
         }
       }
     </style>
@@ -914,9 +1025,16 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="masthead">
+    <div class="switch skin" role="radiogroup" aria-label="View this page as">
+      <button type="button" role="radio" aria-checked="false" data-set="wireframe">Wireframe</button>
+      <button type="button" role="radio" aria-checked="true" data-set="design">Design</button>
+      <button type="button" role="radio" aria-checked="false" data-set="build">Build</button>
+    </div>
+    <p class="switch-note" id="switch-note">The finished interface.</p>
+
+    <header class="masthead skin" data-wf="nav" data-el="&lt;header class=&quot;masthead&quot;&gt;">
       <div class="wrap masthead-inner">
-        <a class="wordmark" href="#top">Tasneem Khlifat<i>, developer &amp; designer</i></a>
+        <a class="mark" href="#top">Tasneem Khlifat</a>
         <nav class="menu" aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#about">About</a>
@@ -927,64 +1045,68 @@
     </header>
 
     <main id="main" class="wrap">
-      <section class="hero" id="top">
+      <section class="hero" id="top" data-wf="hero — headline, summary, key facts" data-el="&lt;section class=&quot;hero&quot;&gt;">
+        <div class="hero-grid">
         <div>
-          <h1 class="rise rise-1">
-            <span class="l1">I design interfaces,</span>
-            <span class="l2">then I build them.</span>
+          <h1 class="skin">
+            <span>I design</span>
+            <span>interfaces,</span>
+            <span class="alt">then I build them.</span>
           </h1>
-          <p class="lede rise rise-2">
-            Computer engineer in Amman, working as a <strong>software developer</strong> and
-            <strong>UI/UX designer</strong>. I design the interface in Figma, build it in React or
-            Angular, write the backend behind it, and test it before it ships.
+          <p class="lede">
+            Computer engineer in Amman, working as a <b>software developer</b> and
+            <b>UI/UX designer</b>. I draw the interface in Figma, build it in React or Angular,
+            write the backend it talks to, and test it before it ships.
           </p>
-          <div class="cta-row rise rise-3">
-            <a class="btn btn-solid" href="#work">See the work</a>
-            <a class="btn btn-quiet" href="mailto:tkhli896@gmail.com">Email me</a>
-          </div>
-          <div class="hero-meta rise rise-4">
-            <span><b>Amman, Jordan</b> — open to development and design roles</span>
-            <span>Figma, React, Angular, Spring Boot</span>
+          <div class="cta-row">
+            <a class="btn btn-solid skin" href="#work">See the work</a>
+            <a class="btn skin" href="mailto:tkhli896@gmail.com">Email me</a>
           </div>
         </div>
-
-        <div class="artifact rise rise-3" aria-hidden="true">
-          <div class="art-bar">
-            <span class="art-dot"></span><span class="art-dot"></span><span class="art-dot"></span>
+        <div class="facts skin">
+          <dl>
+            <div>
+              <dt>Based in</dt>
+              <dd>Amman, Jordan</dd>
+            </div>
+            <div>
+              <dt>Looking for</dt>
+              <dd>Development and design roles</dd>
+            </div>
+            <div>
+              <dt>Working in</dt>
+              <dd>Figma, React, Angular, Spring Boot</dd>
+            </div>
+            <div>
+              <dt>Writing in</dt>
+              <dd>Arabic and English</dd>
+            </div>
+          </dl>
           </div>
-          <div class="art-title"></div>
-          <div class="art-sub"></div>
-          <div class="art-chips"><span></span><span></span><span></span></div>
-          <div class="art-block"></div>
-          <div class="art-rows">
-            <div class="art-row"></div>
-            <div class="art-row"></div>
-            <div class="art-row"></div>
-          </div>
-          <div class="art-btn"></div>
-          <p class="art-note">Primary action sits where the thumb already is.</p>
         </div>
       </section>
 
-      <section class="section" id="work">
+      <section class="section" id="work" data-wf="work — three cases, then smaller projects" data-el="&lt;section id=&quot;work&quot;&gt;">
         <div class="section-head">
-          <h2>Selected work</h2>
+          <h2 class="skin">Selected work</h2>
           <p>
             Products I took from the first flow sketch through to working code, plus the
-            engineering work behind them.
+            engineering behind them.
           </p>
         </div>
 
-        <article class="case">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-top"></div>
-            <div class="trip">
-              <span class="stop"></span><span class="stop"></span><span class="stop"></span>
+        <article class="case skin">
+          <div class="case-art">
+            <div class="mini skin" aria-hidden="true">
+              <div class="mini-top"></div>
+              <div class="trip">
+                <span class="stop"></span><span class="stop"></span><span class="stop"></span>
+              </div>
             </div>
           </div>
-          <div class="case-body">
-            <h3>Terhal</h3>
-            <p class="case-kind">AI travel planning — design and development</p>
+          <div>
+            <h3 class="skin">Terhal</h3>
+            <p class="kind">AI travel planning — design and development</p>
             <p>
               Planning a trip usually means juggling a dozen tabs and losing track of what was
               already decided. Terhal turns that into one place to find destinations, build a
@@ -992,91 +1114,100 @@
             </p>
             <ul class="did">
               <li>Designed the flow from a first idea through to a saved, editable itinerary</li>
-              <li>Built the app in React and TypeScript, with Gemini generating each stop and Leaflet placing it on a real map</li>
-              <li>Organised the styles as a Sass partial per part of the product, so the design system lives in the code</li>
+              <li>
+                Built it in React and TypeScript, with Gemini generating each stop and Leaflet
+                placing it on a real map
+              </li>
+              <li>
+                Organised the styles as a Sass partial per part of the product, so the design
+                system lives in the code
+              </li>
               <li>Shipped it in Arabic and English, covered by Playwright end-to-end tests</li>
             </ul>
-            <div class="case-foot">
+            <div class="foot">
               <a
                 class="link"
                 href="https://www.figma.com/design/AnF4nBCvHL620P2svQztqZ/TERHAL?node-id=0-1&t=t72OOt316RYj1iWH-1"
                 target="_blank"
                 rel="noreferrer"
-                >Open the Figma file</a
+                >Figma file</a
               >
-              <a
-                class="link"
-                href="https://github.com/tasneim20/TERHAL"
-                target="_blank"
-                rel="noreferrer"
-                >Open the repository</a
+              <a class="link" href="https://github.com/tasneim20/TERHAL" target="_blank" rel="noreferrer"
+                >Repository</a
               >
-              <span class="stack">Figma, React, TypeScript, Leaflet, Gemini</span>
+              <span class="stack">React · TypeScript · Leaflet · Gemini</span>
             </div>
           </div>
         </article>
 
-        <article class="case">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-top"></div>
-            <div class="gantt">
-              <span class="task"></span><span class="task"></span><span class="task"></span
-              ><span class="task"></span>
+        <article class="case skin">
+          <div class="case-art">
+            <div class="mini skin" aria-hidden="true">
+              <div class="mini-top"></div>
+              <div class="gantt">
+                <span class="task"></span><span class="task"></span><span class="task"></span
+                ><span class="task"></span>
+              </div>
             </div>
           </div>
-          <div class="case-body">
-            <h3>BuildTrack</h3>
-            <p class="case-kind">Construction project tracking — full stack and design</p>
+          <div>
+            <h3 class="skin">BuildTrack</h3>
+            <p class="kind">Construction project tracking — full stack and design</p>
             <p>
               Site work is easy to lose track of once it spans trades and weeks. BuildTrack is my
               attempt at a tracking interface that stays legible when a project gets busy — and the
               API behind it, which I wrote myself.
             </p>
             <ul class="did">
-              <li>Structuring the project, task, and progress views as a component set the app can reuse</li>
+              <li>Structuring the project, task, and progress views as a reusable component set</li>
               <li>Building the front end in Angular and TypeScript</li>
-              <li>Writing the Spring Boot API behind it: session authentication, role-based access, teams, tasks, and activity</li>
-              <li>Handling project image uploads through Cloudinary, compressed before they are stored</li>
+              <li>
+                Writing the Spring Boot API behind it: session authentication, role-based access,
+                teams, tasks, and activity
+              </li>
+              <li>Handling project image uploads through Cloudinary, compressed before storage</li>
             </ul>
-            <div class="case-foot">
+            <div class="foot">
               <a
                 class="link"
                 href="https://www.figma.com/design/Oh7V2t9lpY34H6BDLT0nfA/BuildTrack?node-id=0-1&t=kGCkb5EM2O5mh63R-1"
                 target="_blank"
                 rel="noreferrer"
-                >Open the Figma file</a
+                >Figma file</a
               >
               <a
                 class="link"
                 href="https://github.com/tasneim20/BuildTrakProject"
                 target="_blank"
                 rel="noreferrer"
-                >Front-end repository</a
+                >Front end</a
               >
               <a
                 class="link"
                 href="https://github.com/tasneim20/BuildTrackBackEnd"
                 target="_blank"
                 rel="noreferrer"
-                >Back-end repository</a
+                >Back end</a
               >
               <span class="state">In progress</span>
-              <span class="stack">Figma, Angular, Spring Boot, MySQL</span>
+              <span class="stack">Angular · Spring Boot · MySQL</span>
             </div>
           </div>
         </article>
 
-        <article class="case">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-top"></div>
-            <div class="listing">
-              <div class="rail"><span></span><span></span><span></span><span></span></div>
-              <div class="cards"><div></div><div></div><div></div><div></div></div>
+        <article class="case skin">
+          <div class="case-art">
+            <div class="mini skin" aria-hidden="true">
+              <div class="mini-top"></div>
+              <div class="listing">
+                <div class="rail"><span></span><span></span><span></span><span></span></div>
+                <div class="cards"><div></div><div></div><div></div><div></div></div>
+              </div>
             </div>
           </div>
-          <div class="case-body">
-            <h3>Baity</h3>
-            <p class="case-kind">Real estate marketplace — design and development</p>
+          <div>
+            <h3 class="skin">Baity</h3>
+            <p class="kind">Real estate marketplace — design and front end</p>
             <p>
               A place to browse properties, narrow them down without starting over, keep the ones
               worth a second look, and reach the owner directly. I designed the filtering and
@@ -1087,56 +1218,55 @@
               <li>Set the type scale, spacing, and component rules the pages share</li>
               <li>Built the interface in React against a Supabase backend</li>
             </ul>
-            <div class="case-foot">
+            <div class="foot">
               <a
                 class="link"
                 href="https://baity-project-jkrsde0fm-tasneim20s-projects.vercel.app"
                 target="_blank"
                 rel="noreferrer"
-                >Open the live site</a
+                >Live site</a
               >
-              <span class="state shipped">Shipped</span>
-              <span class="stack">Figma, React, Supabase</span>
+              <span class="state on">Shipped</span>
+              <span class="stack">React · Supabase</span>
             </div>
           </div>
         </article>
+
         <div class="subhead">
-          <h3>Engineering work</h3>
+          <h3 class="skin">Engineering work</h3>
           <p>Backend and automated testing projects from my computer engineering degree.</p>
         </div>
         <div class="items">
-          <article class="item">
-            <h4>E-commerce backend</h4>
+          <article class="item skin">
+            <h4 class="skin">E-commerce backend</h4>
             <p>
               A REST API for customers, products, orders, and order items, with DTOs separating the
               database models from what the endpoints return.
             </p>
-            <span class="stack">Java, Spring Boot, SQL</span>
+            <span class="stack">Java · Spring Boot · SQL</span>
           </article>
-          <article class="item">
-            <h4>Mobile test automation</h4>
+          <article class="item skin">
+            <h4 class="skin">Mobile test automation</h4>
             <p>
               Automated test sessions against Android builds: locating UI elements, driving real
               user journeys, and reporting what broke.
             </p>
-            <span class="stack">Appium, Java, Android Studio</span>
+            <span class="stack">Appium · Java · Android Studio</span>
           </article>
-          <article class="item">
-            <h4>Web test automation</h4>
+          <article class="item skin">
+            <h4 class="skin">Web test automation</h4>
             <p>
               Browser test suites covering element selection, multi-step flows, and the
               troubleshooting that keeps a suite trustworthy.
             </p>
-            <span class="stack">Selenium, Java, Maven</span>
+            <span class="stack">Selenium · Java · Maven</span>
           </article>
         </div>
       </section>
 
-      <section class="section" id="about">
-        <div class="section-head">
-          <h2>About</h2>
-        </div>
-        <div class="about-grid">
+      <section class="section" id="about" data-wf="about — two columns" data-el="&lt;section id=&quot;about&quot;&gt;">
+        <div class="section-head"><h2 class="skin">About</h2></div>
+        <div class="about">
           <div>
             <p>
               I'm a computer engineer who works on both sides of a product. I design the interface
@@ -1150,21 +1280,21 @@
               between the mockup and the merge.
             </p>
             <p>
-              What I'm after either way is the same: someone opens a screen and knows what to do
-              without reading instructions. I'm looking for a role where I can own that whole
-              stretch — from the first flow sketch to the shipped, tested feature.
+              This page is the short version of that: the same content as a wireframe, as a
+              finished design, and as the structure underneath. Switch between them at the bottom
+              of the screen.
             </p>
           </div>
-          <p class="pull">
+          <p class="pull skin">
             A feature isn't finished when it works. It's finished when someone gets through it
             without stopping to think.
           </p>
         </div>
       </section>
 
-      <section class="section" id="process">
+      <section class="section" id="process" data-wf="process — four stages" data-el="&lt;section id=&quot;process&quot;&gt;">
         <div class="section-head">
-          <h2>How I work</h2>
+          <h2 class="skin">How I work</h2>
           <p>
             Four stages, in order, from the first question to a tested build. Each one exists to
             stop a bad decision reaching the next.
@@ -1172,108 +1302,87 @@
         </div>
         <div class="path">
           <div class="stage">
-            <h3>Understand</h3>
+            <h3 class="skin">Understand</h3>
             <p>Who is this for, what are they trying to finish, and where do they give up today?</p>
           </div>
           <div class="stage">
-            <h3>Structure</h3>
+            <h3 class="skin">Structure</h3>
             <p>Flows and wireframes first, so the path is settled before anything looks pretty.</p>
           </div>
           <div class="stage">
-            <h3>Design</h3>
+            <h3 class="skin">Design</h3>
             <p>Type, spacing, colour, and components, plus a prototype people can click through.</p>
           </div>
           <div class="stage">
-            <h3>Build &amp; test</h3>
+            <h3 class="skin">Build &amp; test</h3>
             <p>Code the interface and its backend, then automate the tests that keep it honest.</p>
           </div>
         </div>
       </section>
 
-      <section class="section" id="toolkit">
-        <div class="section-head">
-          <h2>What I work with</h2>
-        </div>
+      <section class="section" id="toolkit" data-wf="skills — six groups" data-el="&lt;section id=&quot;toolkit&quot;&gt;">
+        <div class="section-head"><h2 class="skin">What I work with</h2></div>
         <div class="kit">
-          <div class="kit-col">
-            <h3>UI/UX design</h3>
+          <div>
+            <h3 class="skin">UI/UX design</h3>
             <ul>
-              <li>Figma</li>
-              <li>User flows &amp; wireframes</li>
-              <li>Interactive prototypes</li>
-              <li>Design systems &amp; components</li>
-              <li>Responsive layout</li>
-              <li>Usability review</li>
+              <li>Figma</li><li>User flows</li><li>Wireframes</li><li>Prototypes</li>
+              <li>Design systems</li><li>Responsive layout</li><li>Usability review</li>
             </ul>
           </div>
-          <div class="kit-col">
-            <h3>Frontend</h3>
+          <div>
+            <h3 class="skin">Frontend</h3>
             <ul>
-              <li>React</li>
-              <li>Angular</li>
-              <li>Next.js</li>
-              <li>TypeScript &amp; JavaScript</li>
-              <li>HTML &amp; CSS</li>
+              <li>React</li><li>Angular</li><li>Next.js</li><li>TypeScript</li>
+              <li>JavaScript</li><li>HTML</li><li>CSS &amp; Sass</li>
             </ul>
           </div>
-          <div class="kit-col">
-            <h3>Backend</h3>
+          <div>
+            <h3 class="skin">Backend</h3>
             <ul>
-              <li>Java</li>
-              <li>Spring Boot</li>
-              <li>Node.js &amp; Express</li>
-              <li>REST APIs</li>
-              <li>Supabase</li>
+              <li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Express</li>
+              <li>REST APIs</li><li>Supabase</li>
             </ul>
           </div>
-          <div class="kit-col">
-            <h3>QA &amp; testing</h3>
+          <div>
+            <h3 class="skin">QA &amp; testing</h3>
             <ul>
-              <li>Manual testing</li>
-              <li>Test case design</li>
-              <li>Selenium</li>
-              <li>Appium</li>
-              <li>Postman</li>
+              <li>Manual testing</li><li>Test case design</li><li>Selenium</li>
+              <li>Appium</li><li>Playwright</li><li>Postman</li>
             </ul>
           </div>
-          <div class="kit-col">
-            <h3>Data &amp; databases</h3>
+          <div>
+            <h3 class="skin">Data &amp; databases</h3>
             <ul>
-              <li>SQL &amp; MySQL</li>
-              <li>Python</li>
-              <li>Pandas</li>
-              <li>Power BI</li>
+              <li>SQL</li><li>MySQL</li><li>Python</li><li>Pandas</li><li>Power BI</li>
             </ul>
           </div>
-          <div class="kit-col">
-            <h3>Tools</h3>
+          <div>
+            <h3 class="skin">Tools</h3>
             <ul>
-              <li>Git &amp; GitHub</li>
-              <li>VS Code</li>
-              <li>Android Studio</li>
-              <li>Maven</li>
+              <li>Git</li><li>GitHub</li><li>VS Code</li><li>Android Studio</li><li>Maven</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="contact" id="contact">
-        <h2>Let's build something people can actually use.</h2>
+      <section class="contact skin" id="contact" data-wf="contact — call to action" data-el="&lt;section id=&quot;contact&quot;&gt;">
+        <h2 class="skin">Let's build something people can actually use.</h2>
         <p>
           I'm open to junior software development and UI/UX design roles, internships, and
           freelance work — and happy to walk you through the code or the Figma files behind any of
           these.
         </p>
         <div class="cta-row">
-          <a class="btn btn-solid" href="mailto:tkhli896@gmail.com">Email me</a>
+          <a class="btn btn-solid skin" href="mailto:tkhli896@gmail.com">Email me</a>
           <a
-            class="btn btn-quiet"
+            class="btn skin"
             href="https://www.linkedin.com/in/tasneim-khlifat"
             target="_blank"
             rel="noreferrer"
             >LinkedIn</a
           >
-          <a class="btn btn-quiet" href="https://github.com/tasneim20" target="_blank" rel="noreferrer"
+          <a class="btn skin" href="https://github.com/tasneim20" target="_blank" rel="noreferrer"
             >GitHub</a
           >
         </div>
@@ -1281,8 +1390,55 @@
 
       <footer class="footer">
         <span>© 2026 Tasneem Khlifat</span>
-        <span>Designed and built by me — Figma, then code.</span>
+        <span>Wireframed, designed and built by me.</span>
       </footer>
     </main>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var buttons = Array.prototype.slice.call(document.querySelectorAll(".switch button"));
+        var note = document.getElementById("switch-note");
+        var notes = {
+          wireframe: "Where every screen starts.",
+          design: "The finished interface.",
+          build: "The structure underneath."
+        };
+
+        function setMode(mode, focus) {
+          root.setAttribute("data-mode", mode);
+          note.textContent = notes[mode];
+          buttons.forEach(function (b) {
+            var on = b.dataset.set === mode;
+            b.setAttribute("aria-checked", on ? "true" : "false");
+            b.tabIndex = on ? 0 : -1;
+            if (on && focus) b.focus();
+          });
+        }
+
+        buttons.forEach(function (b, i) {
+          b.addEventListener("click", function () {
+            setMode(b.dataset.set, false);
+          });
+          b.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (!d) return;
+            e.preventDefault();
+            setMode(buttons[(i + d + buttons.length) % buttons.length].dataset.set, true);
+          });
+        });
+
+        setMode("design", false);
+
+        // One orchestrated moment: the page assembles itself, once.
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+        if (!still.matches) {
+          setMode("wireframe", false);
+          window.setTimeout(function () {
+            setMode("design", false);
+          }, 900);
+        }
+      })();
+    </script>
   </body>
 </html>
