@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tasneem Khlifat — Software Developer &amp; UI/UX Designer</title>
+    <title>Tasneem Khlifat — .NET Developer &amp; UI/UX Designer</title>
     <meta
       name="description"
-      content="Tasneem Khlifat is a software developer and UI/UX designer in Amman. This portfolio can be read as a wireframe, a finished design, or an inspected build."
+      content="Tasneem Khlifat is a .NET developer and UI/UX designer in Amman. This portfolio can be read as a wireframe, a finished design, or an inspected build."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -613,10 +613,12 @@
       :root[data-mode="wireframe"] .shots {
         background: var(--surface-2);
       }
-      :root[data-mode="wireframe"] .shots img {
+      :root[data-mode="wireframe"] .shots img,
+      .rv.pending .shots img {
         opacity: 0 !important;
       }
-      :root[data-mode="wireframe"] .shots::after {
+      :root[data-mode="wireframe"] .shots::after,
+      .rv.pending .shots::after {
         content: "image";
         position: absolute;
         inset: 0;
@@ -690,6 +692,81 @@
       }
       .playpause:hover {
         background: rgba(255, 255, 255, 0.16);
+      }
+
+      /* =========================================================
+         Reveal: a block arrives as a wireframe, then designs itself
+         ========================================================= */
+      .rv {
+        transition:
+          background-color 520ms var(--ease),
+          box-shadow 520ms var(--ease),
+          color 520ms var(--ease);
+      }
+      .rv .kind,
+      .rv .link,
+      .rv .state::before,
+      .rv .did li::before,
+      .rv .kit li,
+      .rv .shot-bar,
+      .rv .stage::after {
+        transition:
+          background-color 520ms var(--ease),
+          border-color 520ms var(--ease),
+          color 520ms var(--ease),
+          opacity 320ms var(--ease);
+      }
+
+      .rv.pending.case,
+      .rv.pending.item,
+      .rv.pending.contact {
+        background: transparent;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .rv.pending.contact {
+        color: var(--fg);
+      }
+      .rv.pending .kind {
+        color: var(--dim);
+      }
+      .rv.pending .did li::before {
+        background: var(--line);
+      }
+      .rv.pending .link {
+        border-bottom-color: var(--line);
+      }
+      .rv.pending .state::before {
+        border-color: var(--line);
+        background: transparent;
+      }
+      .rv.pending .shot-bar {
+        opacity: 0;
+      }
+      .rv.pending .stage::after {
+        background: transparent;
+        border-color: var(--line);
+      }
+      .rv.pending .btn-solid {
+        background: transparent;
+        border-color: var(--line);
+        color: var(--dim);
+      }
+      .rv.pending .btn {
+        border-color: var(--line);
+        color: var(--dim);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rv,
+        .rv .kind,
+        .rv .link,
+        .rv .state::before,
+        .rv .did li::before,
+        .rv .kit li,
+        .rv .shot-bar,
+        .rv .stage::after {
+          transition: none;
+        }
       }
 
       /* =========================================================
@@ -1172,9 +1249,9 @@
             <span class="alt">then I build them.</span>
           </h1>
           <p class="lede">
-            Computer engineer in Amman, working as a <b>software developer</b> and
+            Computer engineer in Amman, working as a <b>.NET developer</b> and
             <b>UI/UX designer</b>. I draw the interface in Figma, build it in React or Angular,
-            write the backend it talks to, and test it before it ships.
+            write the backend it talks to in .NET or Spring Boot, and test it before it ships.
           </p>
           <div class="cta-row">
             <a class="btn btn-solid skin" href="#work">See the work</a>
@@ -1189,11 +1266,11 @@
             </div>
             <div>
               <dt>Looking for</dt>
-              <dd>Development and design roles</dd>
+              <dd>.NET, front-end and design roles</dd>
             </div>
             <div>
               <dt>Working in</dt>
-              <dd>Figma, React, Angular, Spring Boot</dd>
+              <dd>.NET, C#, React, Angular, Figma</dd>
             </div>
             <div>
               <dt>Writing in</dt>
@@ -1383,8 +1460,8 @@
           <div>
             <p>
               I'm a computer engineer who works on both sides of a product. I design the interface
-              in Figma, then build it in React or Angular, write the backend it talks to, and
-              automate the tests that keep it working.
+              in Figma, then build it in React or Angular, write the backend it talks to in .NET or
+              Spring Boot, and automate the tests that keep it working.
             </p>
             <p>
               Doing both changes how I do each one. I design knowing what a layout costs to build,
@@ -1453,6 +1530,7 @@
           <div>
             <h3 class="skin">Backend</h3>
             <ul>
+              <li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>Entity Framework</li>
               <li>Java</li><li>Spring Boot</li><li>Node.js</li><li>Express</li>
               <li>REST APIs</li><li>Supabase</li>
             </ul>
@@ -1482,7 +1560,7 @@
       <section class="contact skin" id="contact" data-wf="contact — call to action" data-el="&lt;section id=&quot;contact&quot;&gt;">
         <h2 class="skin">Let's build something people can actually use.</h2>
         <p>
-          I'm open to junior software development and UI/UX design roles, internships, and
+          I'm open to junior .NET, front-end, and UI/UX design roles, internships, and
           freelance work — and happy to walk you through the code or the Figma files behind any of
           these.
         </p>
@@ -1626,6 +1704,37 @@
           show(0);
           run();
         });
+
+        // ---- as you reach a block, it arrives as a wireframe, then designs itself ----
+        if (!still.matches && "IntersectionObserver" in window) {
+          var HOLD = 820; // ms a block stays blank once you reach it
+          var blocks = Array.prototype.slice.call(
+            document.querySelectorAll(".case, .item, .stage, .kit > div, .contact")
+          );
+          blocks.forEach(function (el) {
+            el.classList.add("rv", "pending");
+          });
+
+          var watcher = new IntersectionObserver(
+            function (entries) {
+              var step = 0;
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var el = e.target;
+                watcher.unobserve(el);
+                window.setTimeout(function () {
+                  el.classList.remove("pending");
+                }, HOLD + step * 110);
+                step++;
+              });
+            },
+            // only once you have actually arrived at it, never before
+            { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+          );
+          blocks.forEach(function (el) {
+            watcher.observe(el);
+          });
+        }
 
         // One orchestrated moment: the page assembles itself, once.
         if (!still.matches) {
