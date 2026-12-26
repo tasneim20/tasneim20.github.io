@@ -984,16 +984,17 @@
           </div>
           <div class="case-body">
             <h3>Terhal</h3>
-            <p class="case-kind">AI travel planning — product design</p>
+            <p class="case-kind">AI travel planning — design and development</p>
             <p>
               Planning a trip usually means juggling a dozen tabs and losing track of what was
               already decided. Terhal turns that into one place to find destinations, build a
               personal trip, and keep the plan readable once it exists.
             </p>
             <ul class="did">
-              <li>Mapped the journey from first idea to a booked, saved itinerary</li>
-              <li>Designed the destination discovery and trip-building flows</li>
-              <li>Built an interactive Figma prototype covering the full path</li>
+              <li>Designed the flow from a first idea through to a saved, editable itinerary</li>
+              <li>Built the app in React and TypeScript, with Gemini generating each stop and Leaflet placing it on a real map</li>
+              <li>Organised the styles as a Sass partial per part of the product, so the design system lives in the code</li>
+              <li>Shipped it in Arabic and English, covered by Playwright end-to-end tests</li>
             </ul>
             <div class="case-foot">
               <a
@@ -1003,7 +1004,64 @@
                 rel="noreferrer"
                 >Open the Figma file</a
               >
-              <span class="stack">Figma, user flows, prototyping</span>
+              <a
+                class="link"
+                href="https://github.com/tasneim20/TERHAL"
+                target="_blank"
+                rel="noreferrer"
+                >Open the repository</a
+              >
+              <span class="stack">Figma, React, TypeScript, Leaflet, Gemini</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <div class="mini" aria-hidden="true">
+            <div class="mini-top"></div>
+            <div class="gantt">
+              <span class="task"></span><span class="task"></span><span class="task"></span
+              ><span class="task"></span>
+            </div>
+          </div>
+          <div class="case-body">
+            <h3>BuildTrack</h3>
+            <p class="case-kind">Construction project tracking — full stack and design</p>
+            <p>
+              Site work is easy to lose track of once it spans trades and weeks. BuildTrack is my
+              attempt at a tracking interface that stays legible when a project gets busy — and the
+              API behind it, which I wrote myself.
+            </p>
+            <ul class="did">
+              <li>Structuring the project, task, and progress views as a component set the app can reuse</li>
+              <li>Building the front end in Angular and TypeScript</li>
+              <li>Writing the Spring Boot API behind it: session authentication, role-based access, teams, tasks, and activity</li>
+              <li>Handling project image uploads through Cloudinary, compressed before they are stored</li>
+            </ul>
+            <div class="case-foot">
+              <a
+                class="link"
+                href="https://www.figma.com/design/Oh7V2t9lpY34H6BDLT0nfA/BuildTrack?node-id=0-1&t=kGCkb5EM2O5mh63R-1"
+                target="_blank"
+                rel="noreferrer"
+                >Open the Figma file</a
+              >
+              <a
+                class="link"
+                href="https://github.com/tasneim20/BuildTrakProject"
+                target="_blank"
+                rel="noreferrer"
+                >Front-end repository</a
+              >
+              <a
+                class="link"
+                href="https://github.com/tasneim20/BuildTrackBackEnd"
+                target="_blank"
+                rel="noreferrer"
+                >Back-end repository</a
+              >
+              <span class="state">In progress</span>
+              <span class="stack">Figma, Angular, Spring Boot, MySQL</span>
             </div>
           </div>
         </article>
@@ -1039,48 +1097,6 @@
               >
               <span class="state shipped">Shipped</span>
               <span class="stack">Figma, React, Supabase</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-top"></div>
-            <div class="gantt">
-              <span class="task"></span><span class="task"></span><span class="task"></span
-              ><span class="task"></span>
-            </div>
-          </div>
-          <div class="case-body">
-            <h3>BuildTrack</h3>
-            <p class="case-kind">Construction project tracking — development and design</p>
-            <p>
-              Site work is easy to lose track of once it spans trades and weeks. BuildTrack is my
-              attempt at a tracking interface that stays legible when a project gets busy. The
-              front end is built; the design is still being worked out in the open.
-            </p>
-            <ul class="did">
-              <li>Structuring the project, task, and progress views</li>
-              <li>Designing a component set the whole app can reuse</li>
-              <li>Building the front end in Angular and TypeScript</li>
-            </ul>
-            <div class="case-foot">
-              <a
-                class="link"
-                href="https://www.figma.com/design/Oh7V2t9lpY34H6BDLT0nfA/BuildTrack?node-id=0-1&t=kGCkb5EM2O5mh63R-1"
-                target="_blank"
-                rel="noreferrer"
-                >Open the Figma file</a
-              >
-              <a
-                class="link"
-                href="https://github.com/tasneim20/BuildTrakProject"
-                target="_blank"
-                rel="noreferrer"
-                >Open the repository</a
-              >
-              <span class="state">In progress</span>
-              <span class="stack">Figma, Angular, TypeScript</span>
             </div>
           </div>
         </article>
