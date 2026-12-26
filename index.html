@@ -35,7 +35,7 @@
         --surface-2: #4a1d4f;
         --fg: #fff3ec;
         --dim: #cda9c8;
-        --accent: #d9798e;
+        --accent: #e7a7b6;
         --accent-2: #b98bc9;
         --on-accent: #2a0e2e;
         --line: #5b2a60;
@@ -46,10 +46,7 @@
         --display-tracking: -0.035em;
         --dscale: 1;
         --mini-paper: #fff3ec;
-        --mini-ink: #2a0e2e;
-        --mini-fill: #f2d9e0;
         --mini-line: #e4c3d4;
-        --mini-key: #d9798e;
         --block-outline: 0 0 0 0 transparent;
       }
 
@@ -71,10 +68,7 @@
         --display-tracking: -0.01em;
         --dscale: 0.68;
         --mini-paper: #f4f4f2;
-        --mini-ink: #8d8d87;
-        --mini-fill: #d6d6d1;
         --mini-line: #c4c4bf;
-        --mini-key: #9c9c96;
         --block-outline: 0 0 0 1px #c2c2bc;
       }
 
@@ -96,10 +90,7 @@
         --display-tracking: -0.02em;
         --dscale: 0.54;
         --mini-paper: #1a0f26;
-        --mini-ink: #7cf5c4;
-        --mini-fill: #2b1c3d;
         --mini-line: #3a2f52;
-        --mini-key: #8ab4ff;
         --block-outline: 0 0 0 1px #3a2f52;
       }
 
@@ -770,143 +761,6 @@
       }
 
       /* =========================================================
-         Miniature screens
-         ========================================================= */
-      .mini {
-        max-width: 400px;
-        background: var(--mini-paper);
-        border: 1px solid var(--mini-line);
-        border-radius: calc(var(--radius) - 4px);
-        aspect-ratio: 5 / 4;
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 11px;
-        overflow: hidden;
-        position: relative;
-      }
-      :root[data-mode="wireframe"] .mini::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          linear-gradient(to top right, transparent calc(50% - 0.5px), var(--mini-line) 50%, transparent calc(50% + 0.5px)),
-          linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--mini-line) 50%, transparent calc(50% + 0.5px));
-      }
-      .mini-top {
-        height: 6px;
-        width: 42%;
-        background: var(--mini-ink);
-        flex: none;
-      }
-
-      .trip {
-        display: grid;
-        gap: 9px;
-        align-content: space-between;
-        flex: 1;
-        position: relative;
-        padding-left: 17px;
-      }
-      .trip::before {
-        content: "";
-        position: absolute;
-        left: 3px;
-        top: 6px;
-        bottom: 6px;
-        width: 1px;
-        background: var(--mini-key);
-      }
-      .stop {
-        position: relative;
-        height: 15px;
-        background: var(--mini-fill);
-      }
-      .stop::before {
-        content: "";
-        position: absolute;
-        left: -17px;
-        top: 4px;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--mini-key);
-      }
-      .stop:nth-child(2) {
-        width: 85%;
-      }
-      .stop:nth-child(3) {
-        width: 68%;
-        background: var(--mini-line);
-      }
-
-      .gantt {
-        display: grid;
-        gap: 9px;
-        flex: 1;
-        align-content: space-evenly;
-      }
-      .task {
-        height: 13px;
-        background: var(--mini-fill);
-      }
-      .task:nth-child(1) {
-        width: 62%;
-        background: var(--mini-key);
-      }
-      .task:nth-child(2) {
-        width: 45%;
-        margin-left: 22%;
-      }
-      .task:nth-child(3) {
-        width: 52%;
-        margin-left: 40%;
-        background: var(--mini-line);
-      }
-      .task:nth-child(4) {
-        width: 30%;
-        margin-left: 12%;
-      }
-
-      .listing {
-        display: grid;
-        grid-template-columns: 34px minmax(0, 1fr);
-        gap: 10px;
-        flex: 1;
-      }
-      .rail {
-        display: grid;
-        gap: 6px;
-        align-content: start;
-      }
-      .rail span {
-        height: 6px;
-        background: var(--mini-line);
-      }
-      .rail span:first-child {
-        background: var(--mini-key);
-      }
-      .rail span:nth-child(4) {
-        width: 62%;
-      }
-      .cards {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr 1fr;
-        gap: 8px;
-      }
-      .cards div {
-        border: 1px solid var(--mini-line);
-        display: flex;
-        flex-direction: column;
-      }
-      .cards div::before {
-        content: "";
-        flex: 1 1 60%;
-        background: var(--mini-fill);
-      }
-
-      /* =========================================================
          Secondary projects
          ========================================================= */
       .subhead {
@@ -1461,7 +1315,9 @@
             <p>
               I'm a computer engineer who works on both sides of a product. I design the interface
               in Figma, then build it in React or Angular, write the backend it talks to in .NET or
-              Spring Boot, and automate the tests that keep it working.
+              Spring Boot, and automate the tests that keep it working. I also work with data —
+              querying it in SQL and Python, and turning it into Power BI dashboards someone can
+              actually read.
             </p>
             <p>
               Doing both changes how I do each one. I design knowing what a layout costs to build,
@@ -1543,9 +1399,10 @@
             </ul>
           </div>
           <div>
-            <h3 class="skin">Data &amp; databases</h3>
+            <h3 class="skin">Data &amp; analytics</h3>
             <ul>
-              <li>SQL</li><li>MySQL</li><li>Python</li><li>Pandas</li><li>Power BI</li>
+              <li>Data analysis</li><li>Power BI</li><li>Dashboards</li><li>Python</li>
+              <li>Pandas</li><li>SQL</li><li>MySQL</li>
             </ul>
           </div>
           <div>
@@ -1560,9 +1417,9 @@
       <section class="contact skin" id="contact" data-wf="contact — call to action" data-el="&lt;section id=&quot;contact&quot;&gt;">
         <h2 class="skin">Let's build something people can actually use.</h2>
         <p>
-          I'm open to junior .NET, front-end, and UI/UX design roles, internships, and
-          freelance work — and happy to walk you through the code or the Figma files behind any of
-          these.
+          I'm open to junior roles across development, design, and data analytics, plus
+          internships and freelance work — and happy to walk you through the code or the Figma
+          files behind any of these.
         </p>
         <div class="cta-row">
           <a class="btn btn-solid skin" href="mailto:tkhli896@gmail.com">Email me</a>
