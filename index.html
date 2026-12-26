@@ -262,6 +262,69 @@
         background: var(--accent);
         color: var(--on-accent);
       }
+      /* The switch keeps a light on itself until the visitor uses it,
+         so the three states do not go unnoticed. */
+      .switch::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        border: 1px solid var(--accent);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .switch.calls {
+        animation: switch-breathe 2800ms var(--ease) infinite;
+      }
+      .switch.calls::after {
+        animation: switch-ring 2800ms var(--ease) infinite;
+      }
+      .switch.calls:hover,
+      .switch.calls:focus-within {
+        animation-play-state: paused;
+      }
+      .switch.calls:hover::after,
+      .switch.calls:focus-within::after {
+        animation: none;
+        opacity: 0;
+      }
+      @keyframes switch-breathe {
+        0%,
+        100% {
+          box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.3),
+            0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+        50% {
+          box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.3),
+            0 0 26px 5px color-mix(in srgb, var(--accent) 34%, transparent);
+        }
+      }
+      @keyframes switch-ring {
+        0% {
+          opacity: 0.55;
+          transform: scale(1);
+        }
+        70%,
+        100% {
+          opacity: 0;
+          transform: scale(1.17);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .switch.calls {
+          animation: none;
+          box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.3),
+            0 0 22px 4px color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+        .switch.calls::after {
+          animation: none;
+          opacity: 0.5;
+        }
+      }
+
       .switch-note {
         opacity: 0;
         transition: opacity 320ms var(--ease);
@@ -1593,6 +1656,24 @@
             setMode("design", false);
           }, 900);
         }
+
+        // ---- the switch asks to be noticed, until it is used ----
+        var sw = document.querySelector(".switch");
+        var used = false;
+        function callOff() {
+          used = true;
+          sw.classList.remove("calls");
+        }
+        buttons.forEach(function (b) {
+          b.addEventListener("click", callOff);
+          b.addEventListener("keydown", callOff);
+        });
+        window.setTimeout(
+          function () {
+            if (!used) sw.classList.add("calls");
+          },
+          still.matches ? 400 : 1700
+        );
       })();
     </script>
   </body>
