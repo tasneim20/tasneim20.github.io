@@ -1145,6 +1145,22 @@
         }
       }
     </style>
+    <script>
+      /* Paint the wireframe before the first frame, so the opening moment
+         cannot be over before the page is on screen — which is what happens
+         when the page is mounted late, as it is inside a frame. */
+      (function () {
+        try {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var r = document.documentElement;
+          r.setAttribute("data-mode", "wireframe");
+          /* If the page script never runs, no one is left in the sketch. */
+          window.setTimeout(function () {
+            if (!r.dataset.settled) r.setAttribute("data-mode", "design");
+          }, 5000);
+        } catch (e) {}
+      })();
+    </script>
   </head>
 
   <body>
@@ -1669,22 +1685,45 @@
           });
         }
 
+        // ---- the switch stays lit, so the three states keep asking ----
+        var sw = document.querySelector(".switch");
+        function lightTheSwitch() {
+          window.setTimeout(function () {
+            sw.classList.add("calls");
+          }, 600);
+        }
+
+        // Run something once the page is loaded and on screen, never while
+        // it sits in a hidden tab or an unmounted frame.
+        function whenSeen(go) {
+          var fired = false;
+          function fire() {
+            if (fired || document.visibilityState === "hidden") return;
+            fired = true;
+            document.removeEventListener("visibilitychange", fire);
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(go);
+            });
+          }
+          document.addEventListener("visibilitychange", fire);
+          if (document.readyState === "complete") fire();
+          else window.addEventListener("load", fire);
+        }
+
         // One orchestrated moment: the page assembles itself, once.
         if (!still.matches) {
           setMode("wireframe", false);
-          window.setTimeout(function () {
-            setMode("design", false);
-          }, 900);
+          whenSeen(function () {
+            window.setTimeout(function () {
+              root.dataset.settled = "1";
+              setMode("design", false);
+              lightTheSwitch();
+            }, 1400);
+          });
+        } else {
+          root.dataset.settled = "1";
+          lightTheSwitch();
         }
-
-        // ---- the switch stays lit, so the three states keep asking ----
-        var sw = document.querySelector(".switch");
-        window.setTimeout(
-          function () {
-            sw.classList.add("calls");
-          },
-          still.matches ? 400 : 1700
-        );
       })();
     </script>
   </body>
